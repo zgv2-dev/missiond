@@ -1,0 +1,28 @@
+[package]
+name = "missiond"
+version = "0.1.0"
+description = "ArduPilot Multi-Mission MGRS Planner"
+authors = ["MissionD"]
+edition = "2021"
+
+[lib]
+name = "missiond_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+png = "0.17"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+dirs = "5"
+http = "1"

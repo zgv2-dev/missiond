@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  color-scheme: dark;
+  --hull: #090E0B;
+  --deck: #0E1511;
+  --card: #131D17;
+  --inset: #18251E;
+  --sage: #6FBC91;
+  --sage-cta: #3E7D5B;
+  --mist: #C8D8CE;
+  --muted: #7F9A8A;
+  --rust: #A8544B;
+  --ochre: #C4944E;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #090E0B;
+  color: #C8D8CE;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.font-tech {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bevel {
+  clip-path: polygon(
+    0 7px,
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px)
+  );
+}
+
+.bevel-sm {
+  clip-path: polygon(
+    0 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    0 calc(100% - 4px)
+  );
+}
+
+.matte-border {
+  box-shadow: inset 0 0 0 1px rgba(111, 188, 145, 0.20);
+}
+
+.matte-border-active {
+  box-shadow: inset 0 0 0 1px rgba(111, 188, 145, 0.48);
+}
+
+/* Subtle dark night-ops scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090E0B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(111, 188, 145, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(111, 188, 145, 0.38);
+}
+
+/* MapLibre compact attribution styling */
+.maplibregl-ctrl-attrib {
+  background: rgba(14, 21, 17, 0.82) !important;
+  color: #7F9A8A !important;
+  font-size: 9px !important;
+  padding: 1px 5px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #8FC5A6 !important;
+}
+.maplibregl-canvas {
+  outline: none;
+}
