@@ -195,10 +195,26 @@ fn clear_tile_cache(state: State<'_, AppState>) -> Result<(), String> {
     state.cache.clear().map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+async fn fetch_esri_tile(
+    state: State<'_, AppState>,
+    style: String,
+    z: u32,
+    y: u32,
+    x: u32,
+) -> Result<tauri::ipc::Response, String> {
+    let tile = state
+        .cache
+        .get_or_fetch_esri_tile(&style, z, y, x)
+        .await
+        .map_err(|e| e.to_string())?;
+    Ok(tauri::ipc::Response::new(tile.data))
+}
+
 fn parse_tile_request_uri(uri: &http::Uri) -> Option<(String, u32, u32, u32)> {
     let mut parts: Vec<&str> = Vec::new();
     if let Some(host) = uri.host() {
-        if host != "localhost" && host != "127.0.0.1" {
+        if host != "localhost" && host != "127.0.0.1" && !host.ends_with(".localhost") {
             parts.push(host);
         }
     }
@@ -285,6 +301,7 @@ pub fn run() {
             set_local_hgt_dir,
             get_cache_stats,
             clear_tile_cache,
+            fetch_esri_tile,
         ])
         .run(tauri::generate_context!())
         .expect("error while running MissionD Tauri application");

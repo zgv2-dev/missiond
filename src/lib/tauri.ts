@@ -110,4 +110,7 @@ export const api = {
   getCacheStats: () => invoke<CacheStats>("get_cache_stats"),
 
   clearTileCache: () => invoke<void>("clear_tile_cache"),
+
+  fetchEsriTile: (style: string, z: number, y: number, x: number) =>
+    invoke<ArrayBuffer>("fetch_esri_tile", { style, z, y, x }),
 };

@@ -319,19 +319,19 @@ function createStarterState(): {
     name: "Sortie-01",
     color: NIGHT_OPS_PALETTE[0],
     visible: true,
-    vehicleType: "vtol",
+    vehicleType: "copter",
     boundLzId: lzId,
     lzAutoSnap: true,
     defaultAlt: 100,
-    defaultFrame: 10,
-    cruiseSpeedMs: 20,
+    defaultFrame: 3,
+    cruiseSpeedMs: 12,
     waypoints: [
       makeWp(0, 16, 0, lzLat, lzLon, 142, 5, true),
-      makeWp(1, 84, 3, lzLat, lzLon, 50, 5, true),
-      makeWp(2, 16, 10, 51.462, -1.762, 110, 5, false),
-      makeWp(3, 19, 10, 51.466, -1.739, 110, 5, false, 30, 0, 80, 0),
-      makeWp(4, 16, 10, 51.454, -1.744, 100, 5, false),
-      makeWp(5, 85, 3, lzLat, lzLon, 0, 5, true),
+      makeWp(1, 22, 3, lzLat, lzLon, 50, 5, true),
+      makeWp(2, 16, 3, 51.462, -1.762, 100, 5, false),
+      makeWp(3, 19, 3, 51.466, -1.739, 100, 5, false, 30, 0, 80, 0),
+      makeWp(4, 16, 3, 51.454, -1.744, 100, 5, false),
+      makeWp(5, 21, 3, lzLat, lzLon, 0, 5, true),
     ],
   };
 
@@ -681,7 +681,7 @@ export const useMissionStore = create<MissionStore>((set, get) => {
     },
 
     // ---------------- Missions ----------------
-    createMission: (vehicle = "vtol") => {
+    createMission: (vehicle = "copter") => {
       pushHistory();
       const s = get();
       const activeLz = s.lzs.find((l) => l.id === s.activeLzId) ?? s.lzs[0] ?? null;
@@ -712,7 +712,7 @@ export const useMissionStore = create<MissionStore>((set, get) => {
         lzAutoSnap: Boolean(activeLz),
         waypoints,
         defaultAlt: 100,
-        defaultFrame: 10,
+        defaultFrame: 3,
         cruiseSpeedMs: vehicle === "copter" ? 12 : vehicle === "plane" ? 22 : 20,
       };
       set({

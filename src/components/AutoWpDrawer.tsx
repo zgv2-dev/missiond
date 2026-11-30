@@ -52,7 +52,7 @@ export function AutoWpDrawer() {
 
   // Bulk state
   const [bulkAlt, setBulkAlt] = useState(100);
-  const [bulkFrame, setBulkFrame] = useState<MavFrame>(10);
+  const [bulkFrame, setBulkFrame] = useState<MavFrame>(3);
   const [bulkSpeed, setBulkSpeed] = useState(18);
 
   if (!open) return null;

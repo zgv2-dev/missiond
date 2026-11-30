@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
-import { backend, esriTileUrlTemplate } from "../lib/backend";
+import { backend, esriTileUrlTemplate, isTauri } from "../lib/backend";
+import { api } from "../lib/tauri";
 import { commandHasLocation } from "../lib/mavCommands";
 import {
   catmullRomSpline,
@@ -187,6 +188,26 @@ function createArrowIcon(): ImageData {
   return ctx.getImageData(0, 0, 24, 24);
 }
 
+let tileProtocolRegistered = false;
+
+function ensureTauriTileProtocol() {
+  if (tileProtocolRegistered || !isTauri()) return;
+  tileProtocolRegistered = true;
+  maplibregl.addProtocol("missiond-tile", async (params) => {
+    const match = params.url.match(/esri\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/);
+    if (!match) {
+      throw new Error(`Invalid tile URL: ${params.url}`);
+    }
+    const [, style, z, y, x] = match;
+    const raw = await api.fetchEsriTile(style, Number(z), Number(y), Number(x));
+    const data =
+      raw instanceof ArrayBuffer
+        ? raw
+        : new Uint8Array(raw as ArrayLike<number>).buffer;
+    return { data };
+  });
+}
+
 export function MapViewport() {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -238,6 +259,8 @@ export function MapViewport() {
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+
+    ensureTauriTileProtocol();
 
     const initialLz = useMissionStore.getState().lzs[0];
     const center: [number, number] = initialLz

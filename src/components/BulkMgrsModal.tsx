@@ -29,11 +29,11 @@ export function BulkMgrsModal() {
   const [parsed, setParsed] = useState<ParsedTargetLine[]>(() => parseMgrsTargetsFast(SAMPLE_MGRS));
   const [mode, setMode] = useState<BulkMgrsMode>("separateMissions");
   const [lzId, setLzId] = useState<string>(activeLzId ?? lzs[0]?.id ?? "");
-  const [vehicleType, setVehicleType] = useState<VehicleType>("vtol");
+  const [vehicleType, setVehicleType] = useState<VehicleType>("copter");
   const [cruiseAlt, setCruiseAlt] = useState(120);
-  const [cruiseFrame, setCruiseFrame] = useState<MavFrame>(10);
+  const [cruiseFrame, setCruiseFrame] = useState<MavFrame>(3);
   const [takeoffAlt, setTakeoffAlt] = useState(50);
-  const [targetAction, setTargetAction] = useState<BulkTargetAction>("loiterTime");
+  const [targetAction, setTargetAction] = useState<BulkTargetAction>("waypoint");
   const [targetParam1, setTargetParam1] = useState(30);
   const [targetParam3, setTargetParam3] = useState(80);
   const [autoInsertTakeoffLand, setAutoInsertTakeoffLand] = useState(true);
